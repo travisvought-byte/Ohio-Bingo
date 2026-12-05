@@ -5,6 +5,10 @@ on:
   schedule:
     # GitHub often skips scheduled runs, so ask every hour; a run with nothing new ends in seconds.
     - cron: '23 * * * *'
+  # A change to this file also runs it once, so a fix here goes live without waiting for the hourly run.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/mirror.yml']
   workflow_dispatch:
     inputs:
       all:
