@@ -30,7 +30,7 @@ jobs:
           test "$(cat "$src/CNAME")" = "bingo.vethomeguard.org"
           # Keep the live Find Bingo pages so the IndexNow step can tell which ones changed.
           cp -a findbingo "$RUNNER_TEMP/before-findbingo"
-          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude '.gitattributes' "$src/" ./
+          rsync -a --delete --exclude '.git/' --exclude '.github/' --exclude '.gitattributes' --exclude 'CLAUDE.md' "$src/" ./
           echo "GUIDE_SHA=$(git -C "$RUNNER_TEMP/guide" rev-parse --short HEAD)" >> "$GITHUB_ENV"
       - name: Commit if anything changed
         run: |
